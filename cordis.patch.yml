@@ -1,0 +1,5 @@
+- insert:
+    - id: zhumo-sense
+      name: 'dsh-zhumo-sense'
+      config:
+        dir: './logs/sense'   # 改成你的总线目录（绝对路径更稳；不配则用 process.cwd()/logs/sense）
