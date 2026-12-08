@@ -1,5 +1,7 @@
 # dsh-zhumo-sense
 
+<img src="docs/preview.png" alt="dsh-zhumo-sense" width="100%">
+
 DSH 的**感知中枢**：把会话里值得感知的事件写成统一 JSONL 事件，追加到一条本地总线。
 
 ## 为什么
