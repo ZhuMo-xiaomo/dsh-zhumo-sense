@@ -50,6 +50,19 @@ $ node tools\causal\sentinel.mjs --scenario goose-takeoff --action liftoff --set
    - 规则 run-to-flap 的前置条件不满足：goose.wings="ok"（实际 "injured"）
 ```
 
+## 借鉴与出处
+
+只借方法/问题类型，不搬别人的数据；外部资料只在研究阶段用，不随包发布。
+
+- **CLEVRER**（MIT CSAIL）：四类问题——描述 / 解释 / 预测 / 反事实，作为 `causal-core` 的问题组织方式；研究时只用了 20 题小样本，数据许可使用前需核对。[项目页](http://clevrer.csail.mit.edu/)
+- **ProRAC**（[arXiv:2511.15069](https://arxiv.org/abs/2511.15069)）：动作的前置条件 / 效果 / 可执行性检查，直接影响了 v2 的 `requires`、`effects`、`blocked`。
+- **AGEL-Comp**（[arXiv:2604.26522](https://arxiv.org/abs/2604.26522)）：极简对比（同一动作成功/失败，状态只差一条）影响了 v3 的 pair-level 评测。
+- **Neuro-Agentic Control / Sentinel**（[arXiv:2607.09076](https://arxiv.org/abs/2607.09076)）：动作执行前先做前向模拟门——我们叫它 Sentinel；规则、场景和实现是自己的。
+- **PhysicalConceptReasoner**（[代码](https://github.com/George-Dong/PhysicalConceptReasoner)）：早期参考过它「可见/隐藏属性 → 图 → 程序执行」的架构；当前 `causal-core` 没接入它，也没复制代码。
+- **DoWhy**（[GitHub](https://github.com/py-why/dowhy)，MIT）和 **causal-learn**（[GitHub](https://github.com/py-why/causal-learn)，MIT）：只装进研究环境做核验/冒烟，不是运行时依赖。
+
+**边界**：这些是方法来源和研究参考；当前公开的因果层是我们自己的**事件规则世界模型**，不是这些项目的复刻，也不是统计因果推断库。
+
 ## 决策核心怎么用
 
 入口是 `decision-core.mjs` 的 `decide()` 或命令行。输入：
